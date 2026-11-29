@@ -27,6 +27,7 @@ from app.models.job_requirement_analysis import JobRequirementAnalysis
 from app.models.job_skill_classification import JobSkillClassification
 from app.models.job_description_report import JobDescriptionReport
 from app.models.job_match import JobMatch
+from app.models.skill_gap import SkillGapAnalysis, SkillGapItem
 
 __all__ = [
     "Base",
@@ -60,4 +61,6 @@ __all__ = [
     "JobSkillClassification",
     "JobDescriptionReport",
     "JobMatch",
+    "SkillGapAnalysis",
+    "SkillGapItem",
 ]
