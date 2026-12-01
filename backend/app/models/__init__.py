@@ -29,6 +29,11 @@ from app.models.job_description_report import JobDescriptionReport
 from app.models.job_match import JobMatch
 from app.models.skill_gap import SkillGapAnalysis, SkillGapItem
 from app.models.roadmap import Roadmap, RoadmapItem
+from app.models.learning_progress import (
+    LearningGoal,
+    LearningStudyLog,
+    LearningTaskProgress,
+)
 
 __all__ = [
     "Base",
@@ -66,4 +71,7 @@ __all__ = [
     "SkillGapItem",
     "Roadmap",
     "RoadmapItem",
+    "LearningTaskProgress",
+    "LearningStudyLog",
+    "LearningGoal",
 ]

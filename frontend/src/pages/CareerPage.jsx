@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   BookOpen,
@@ -306,6 +306,14 @@ export function CareerPage() {
         title="Personalized Skill Development Roadmap"
         description="Structured weekly and daily learning plan built from your skill gap analysis, target job requirements, and verified resources."
         badge="Feature #41"
+        actions={
+          <Link to={roadmap?.id ? `/learning-progress?roadmapId=${roadmap.id}` : '/learning-progress'}>
+            <Button type="button" variant="outline" size="sm" className="gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-teal-600" />
+              Track Progress &amp; Analytics
+            </Button>
+          </Link>
+        }
       />
 
       {error && (

@@ -1093,8 +1093,21 @@ class RoadmapService:
         if not item:
             return None
 
+        completed_at = datetime.now(timezone.utc) if new_status == "completed" else None
         item.status = new_status
-        item.completed_at = datetime.now(timezone.utc) if new_status == "completed" else None
+        item.completed_at = completed_at
+        db.flush()
+
+        from app.services.learning_progress.service import learning_progress_service
+
+        learning_progress_service.sync_item_status_from_roadmap(
+            db=db,
+            roadmap=rec,
+            item=item,
+            user_uuid=user_uuid,
+            new_status=new_status,
+            completed_at=completed_at,
+        )
         db.flush()
 
         all_items = db.execute(

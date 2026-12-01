@@ -23,6 +23,7 @@ export function DashboardPage() {
     { label: 'Discover Jobs', path: '/jobs', icon: Search },
     { label: 'Skill Gap Analysis', path: '/skill-gap', icon: TrendingUp },
     { label: 'Career Roadmap', path: '/career', icon: Compass },
+    { label: 'Learning Analytics', path: '/learning-progress', icon: CheckCircle2 },
   ];
 
   const featureCards = [
