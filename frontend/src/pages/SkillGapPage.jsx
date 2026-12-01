@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   BookOpen,
+  Compass,
   CheckCircle2,
   Code2,
   Cpu,
@@ -618,7 +620,16 @@ export function SkillGapPage() {
                     <BookOpen className="h-4 w-4 text-teal-600" />
                     Recommended Skills to Learn
                   </span>
-                  <Badge variant="outline">{learningRecs.length} recommendations</Badge>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline">{learningRecs.length} recommendations</Badge>
+                    <Link
+                      to={`/career?resumeId=${encodeURIComponent(analysis.resume_id)}&jobId=${encodeURIComponent(analysis.job_description_id)}`}
+                      className="inline-flex items-center gap-1 rounded-md bg-teal-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-teal-700"
+                    >
+                      <Compass className="h-3.5 w-3.5" />
+                      Build Roadmap
+                    </Link>
+                  </div>
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid grid-cols-1 gap-4 lg:grid-cols-2">
