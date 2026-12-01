@@ -1,3 +1,4 @@
+from app.services.skill_gap.ai_analyzer import SkillGapAIAnalyzer
 from app.services.skill_gap.service import (
     SkillGapPrerequisiteError,
     SkillGapService,
@@ -5,6 +6,7 @@ from app.services.skill_gap.service import (
 )
 
 __all__ = [
+    "SkillGapAIAnalyzer",
     "SkillGapPrerequisiteError",
     "SkillGapService",
     "skill_gap_service",

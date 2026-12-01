@@ -63,6 +63,14 @@ class SkillGapAnalysis(Base):
     summary: Mapped[Dict[str, Any]] = mapped_column(
         JSONB().with_variant(JSON(), "sqlite"), default=dict, nullable=False
     )
+    skill_coverage_percentage: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    ai_summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    learning_recommendations: Mapped[List[Dict[str, Any]]] = mapped_column(
+        JSONB().with_variant(JSON(), "sqlite"), default=list, nullable=False
+    )
+    ai_metadata: Mapped[Dict[str, Any]] = mapped_column(
+        JSONB().with_variant(JSON(), "sqlite"), default=dict, nullable=False
+    )
     analysis_version: Mapped[str] = mapped_column(String(20), nullable=False, default="1.0.0")
     version_number: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     input_hash: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
@@ -138,6 +146,7 @@ class SkillGapItem(Base):
     expected_proficiency: Mapped[Optional[str]] = mapped_column(String(30), nullable=True)
 
     gap_category: Mapped[str] = mapped_column(String(40), nullable=False, index=True)
+    comparison_status: Mapped[str] = mapped_column(String(30), nullable=False, default="Missing", index=True)
     priority: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
     confidence: Mapped[float] = mapped_column(Float, nullable=False, default=0.5)
 
@@ -148,6 +157,7 @@ class SkillGapItem(Base):
         JSONB().with_variant(JSON(), "sqlite"), default=list, nullable=False
     )
     gap_explanation: Mapped[str] = mapped_column(Text, nullable=False)
+    learning_recommendation: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     analysis_version: Mapped[str] = mapped_column(String(20), nullable=False, default="1.0.0")
 
     created_at: Mapped[datetime] = mapped_column(

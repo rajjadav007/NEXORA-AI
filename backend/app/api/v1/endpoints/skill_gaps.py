@@ -54,7 +54,7 @@ def _parse_uuid(raw_id: str, label: str = "identifier") -> uuid.UUID:
     response_model=SkillGapAnalysisResponse,
     status_code=status.HTTP_200_OK,
     summary="Analyze detailed skill gaps between a resume and job description",
-    description="Reuses Feature #39 match results, resume skills/experience, and job requirements.",
+    description="Reuses Feature #38 report, Feature #39 match results, resume skills/experience, and LangChain/Ollama recommendations.",
 )
 def analyze_skill_gaps(
     payload: SkillGapAnalyzeRequest,
@@ -151,6 +151,7 @@ def list_skill_gap_analyses(
                 resume_filename=resume.original_filename if resume else None,
                 job_title=jd.job_title if jd else None,
                 company_name=jd.company_name if jd else None,
+                skill_coverage_percentage=round(float(rec.skill_coverage_percentage or 0.0), 1),
                 summary=SkillGapSummarySchema(**(rec.summary or {})),
                 analysis_version=rec.analysis_version,
                 version_number=rec.version_number,
