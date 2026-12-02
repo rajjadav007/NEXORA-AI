@@ -42,6 +42,10 @@ from app.models.skill_assessment import (
     SkillAssessment,
     SkillAssessmentAttempt,
 )
+from app.models.mock_interview import (
+    InterviewSession,
+    InterviewTurn,
+)
 
 __all__ = [
     "Base",
@@ -86,4 +90,6 @@ __all__ = [
     "LearningMessage",
     "SkillAssessment",
     "SkillAssessmentAttempt",
+    "InterviewSession",
+    "InterviewTurn",
 ]

@@ -20,6 +20,7 @@ import { CareerPage } from '../pages/CareerPage';
 import { LearningProgressPage } from '../pages/LearningProgressPage';
 import { LearningAssistantPage } from '../pages/LearningAssistantPage';
 import { AssessmentPage } from '../pages/AssessmentPage';
+import { InterviewPage } from '../pages/InterviewPage';
 import { CopilotPage } from '../pages/CopilotPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
@@ -132,6 +133,10 @@ export const router = createBrowserRouter([
           {
             path: 'assessment',
             element: <AssessmentPage />,
+          },
+          {
+            path: 'interview',
+            element: <InterviewPage />,
           },
           {
             path: 'copilot',

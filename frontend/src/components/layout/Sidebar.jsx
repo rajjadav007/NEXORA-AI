@@ -11,6 +11,7 @@ import {
   BarChart3,
   Bot,
   Award,
+  Mic,
   Sparkles,
   Settings,
   ChevronLeft,
@@ -32,6 +33,7 @@ export const navigationItems = [
   { name: 'Learning Analytics', path: '/learning-progress', icon: BarChart3 },
   { name: 'AI Learning Assistant', path: '/learning-assistant', icon: Bot },
   { name: 'Skill Assessment', path: '/assessment', icon: Award },
+  { name: 'Mock Interview', path: '/interview', icon: Mic },
   { name: 'AI Career Copilot', path: '/copilot', icon: Sparkles },
   { name: 'Settings', path: '/settings', icon: Settings },
 ];
