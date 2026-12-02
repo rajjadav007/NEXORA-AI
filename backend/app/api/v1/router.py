@@ -26,6 +26,7 @@ from app.api.v1.endpoints.learning_assistant import router as learning_assistant
 from app.api.v1.endpoints.assessments import router as assessments_router
 from app.api.v1.endpoints.interviews import router as interviews_router
 from app.api.v1.endpoints.applications import router as applications_router
+from app.api.v1.endpoints.notifications import router as notifications_router
 
 api_router = APIRouter()
 api_router.include_router(health_router)
@@ -57,3 +58,4 @@ api_router.include_router(learning_assistant_router, prefix="/learning-assistant
 api_router.include_router(assessments_router, prefix="/assessments", tags=["Skill Assessments"])
 api_router.include_router(interviews_router, prefix="/interviews", tags=["AI Mock Interviews"])
 api_router.include_router(applications_router, prefix="/applications", tags=["Job Applications"])
+api_router.include_router(notifications_router, prefix="/notifications", tags=["Notifications & Reminders"])

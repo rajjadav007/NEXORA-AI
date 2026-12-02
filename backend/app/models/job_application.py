@@ -10,6 +10,7 @@ from sqlalchemy import (
     Boolean,
     DateTime,
     ForeignKey,
+    Integer,
     JSON,
     String,
     Text,
@@ -225,6 +226,23 @@ class ApplicationReminder(Base):
         DateTime(timezone=True), nullable=True
     )
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+
+    # Feature #47 delivery & recurrence extensions
+    delivery_status: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="scheduled", index=True
+    )  # scheduled | sent | failed | cancelled
+    recurrence_rule: Mapped[Optional[str]] = mapped_column(
+        String(20), nullable=True, default="none"
+    )  # none | daily | weekly | monthly
+    last_sent_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    retry_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    channels: Mapped[List[str]] = mapped_column(
+        JSONB().with_variant(JSON(), "sqlite"),
+        default=lambda: ["in_app", "email", "push"],
+        nullable=False,
+    )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False

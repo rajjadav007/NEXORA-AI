@@ -6,6 +6,10 @@ from fastapi.responses import JSONResponse
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.api.v1.router import api_router
+from app.services.notifications.scheduler import (
+    start_notification_scheduler,
+    stop_notification_scheduler,
+)
 
 logger = setup_logging(settings.DEBUG)
 
@@ -13,7 +17,9 @@ logger = setup_logging(settings.DEBUG)
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     logger.info("Starting %s in %s environment", settings.APP_NAME, settings.APP_ENV)
+    start_notification_scheduler()
     yield
+    await stop_notification_scheduler()
     logger.info("Shutting down %s", settings.APP_NAME)
 
 

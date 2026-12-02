@@ -52,6 +52,13 @@ from app.models.job_application import (
     ApplicationStatusHistory,
     JobApplication,
 )
+from app.models.notification import (
+    Notification,
+    NotificationDeliveryLog,
+    NotificationPreference,
+    PushSubscription,
+    ScheduledReminder,
+)
 
 __all__ = [
     "Base",
@@ -102,4 +109,9 @@ __all__ = [
     "ApplicationStatusHistory",
     "ApplicationInterview",
     "ApplicationReminder",
+    "NotificationPreference",
+    "Notification",
+    "PushSubscription",
+    "ScheduledReminder",
+    "NotificationDeliveryLog",
 ]

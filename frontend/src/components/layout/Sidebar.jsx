@@ -13,6 +13,7 @@ import {
   Award,
   Mic,
   ClipboardList,
+  Bell,
   Sparkles,
   Settings,
   ChevronLeft,
@@ -36,6 +37,7 @@ export const navigationItems = [
   { name: 'Skill Assessment', path: '/assessment', icon: Award },
   { name: 'Mock Interview', path: '/interview', icon: Mic },
   { name: 'Job Applications', path: '/applications', icon: ClipboardList },
+  { name: 'Notifications', path: '/notifications', icon: Bell },
   { name: 'AI Career Copilot', path: '/copilot', icon: Sparkles },
   { name: 'Settings', path: '/settings', icon: Settings },
 ];

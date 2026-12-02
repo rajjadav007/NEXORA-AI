@@ -22,6 +22,7 @@ import { LearningAssistantPage } from '../pages/LearningAssistantPage';
 import { AssessmentPage } from '../pages/AssessmentPage';
 import { InterviewPage } from '../pages/InterviewPage';
 import { ApplicationsPage } from '../pages/ApplicationsPage';
+import { NotificationsPage } from '../pages/NotificationsPage';
 import { CopilotPage } from '../pages/CopilotPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
@@ -142,6 +143,10 @@ export const router = createBrowserRouter([
           {
             path: 'applications',
             element: <ApplicationsPage />,
+          },
+          {
+            path: 'notifications',
+            element: <NotificationsPage />,
           },
           {
             path: 'copilot',

@@ -20,6 +20,26 @@ class Settings(BaseSettings):
     OLLAMA_MODEL: str = "qwen2.5:3b"
     OLLAMA_TIMEOUT_SECONDS: float = 8.0
 
+    # Notification & Email (SMTP) Configuration
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM_EMAIL: str = "noreply@nexora.ai"
+    SMTP_FROM_NAME: str = "Nexora AI"
+    SMTP_USE_TLS: bool = True
+    SMTP_USE_SSL: bool = False
+
+    # Web Push (VAPID) Configuration
+    VAPID_PUBLIC_KEY: str = ""
+    VAPID_PRIVATE_KEY: str = ""
+    VAPID_SUBJECT: str = "mailto:admin@nexora.ai"
+
+    # Background Reminder Scheduler
+    NOTIFICATION_SCHEDULER_ENABLED: bool = True
+    NOTIFICATION_POLL_INTERVAL_SECONDS: int = 30
+    NOTIFICATION_MAX_RETRIES: int = 3
+
     @property
     def cors_origins(self) -> List[str]:
         origins = [origin.strip() for origin in self.FRONTEND_ORIGIN.split(",") if origin.strip()]
