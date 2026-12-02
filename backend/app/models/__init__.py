@@ -38,6 +38,10 @@ from app.models.learning_assistant import (
     LearningConversation,
     LearningMessage,
 )
+from app.models.skill_assessment import (
+    SkillAssessment,
+    SkillAssessmentAttempt,
+)
 
 __all__ = [
     "Base",
@@ -80,4 +84,6 @@ __all__ = [
     "LearningGoal",
     "LearningConversation",
     "LearningMessage",
+    "SkillAssessment",
+    "SkillAssessmentAttempt",
 ]
