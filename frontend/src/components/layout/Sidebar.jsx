@@ -32,6 +32,7 @@ export const navigationItems = [
   { name: 'Job Matching', path: '/matching', icon: Target },
   { name: 'Skill Gap Analysis', path: '/skill-gap', icon: TrendingUp },
   { name: 'Career Roadmap', path: '/career', icon: Compass },
+  { name: 'Career Insights', path: '/career-insights', icon: Sparkles },
   { name: 'Learning Analytics', path: '/learning-progress', icon: BarChart3 },
   { name: 'AI Learning Assistant', path: '/learning-assistant', icon: Bot },
   { name: 'Skill Assessment', path: '/assessment', icon: Award },

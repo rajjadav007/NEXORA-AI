@@ -59,6 +59,7 @@ from app.models.notification import (
     PushSubscription,
     ScheduledReminder,
 )
+from app.models.career_insight import CareerInsightAnalysis
 
 __all__ = [
     "Base",
@@ -114,4 +115,5 @@ __all__ = [
     "PushSubscription",
     "ScheduledReminder",
     "NotificationDeliveryLog",
+    "CareerInsightAnalysis",
 ]

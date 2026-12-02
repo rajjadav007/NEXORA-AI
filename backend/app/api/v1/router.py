@@ -27,6 +27,7 @@ from app.api.v1.endpoints.assessments import router as assessments_router
 from app.api.v1.endpoints.interviews import router as interviews_router
 from app.api.v1.endpoints.applications import router as applications_router
 from app.api.v1.endpoints.notifications import router as notifications_router
+from app.api.v1.endpoints.career_insights import router as career_insights_router
 
 api_router = APIRouter()
 api_router.include_router(health_router)
@@ -59,3 +60,4 @@ api_router.include_router(assessments_router, prefix="/assessments", tags=["Skil
 api_router.include_router(interviews_router, prefix="/interviews", tags=["AI Mock Interviews"])
 api_router.include_router(applications_router, prefix="/applications", tags=["Job Applications"])
 api_router.include_router(notifications_router, prefix="/notifications", tags=["Notifications & Reminders"])
+api_router.include_router(career_insights_router, prefix="/career-insights", tags=["AI Career Insights"])

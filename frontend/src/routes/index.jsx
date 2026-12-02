@@ -17,6 +17,7 @@ import { EmployerPage } from '../pages/EmployerPage';
 import { MatchingPage } from '../pages/MatchingPage';
 import { SkillGapPage } from '../pages/SkillGapPage';
 import { CareerPage } from '../pages/CareerPage';
+import { CareerInsightsPage } from '../pages/CareerInsightsPage';
 import { LearningProgressPage } from '../pages/LearningProgressPage';
 import { LearningAssistantPage } from '../pages/LearningAssistantPage';
 import { AssessmentPage } from '../pages/AssessmentPage';
@@ -123,6 +124,10 @@ export const router = createBrowserRouter([
           {
             path: 'career',
             element: <CareerPage />,
+          },
+          {
+            path: 'career-insights',
+            element: <CareerInsightsPage />,
           },
           {
             path: 'learning-progress',
