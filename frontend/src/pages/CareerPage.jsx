@@ -307,12 +307,20 @@ export function CareerPage() {
         description="Structured weekly and daily learning plan built from your skill gap analysis, target job requirements, and verified resources."
         badge="Feature #41"
         actions={
-          <Link to={roadmap?.id ? `/learning-progress?roadmapId=${roadmap.id}` : '/learning-progress'}>
-            <Button type="button" variant="outline" size="sm" className="gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-teal-600" />
-              Track Progress &amp; Analytics
-            </Button>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link to={roadmap?.id ? `/learning-progress?roadmapId=${roadmap.id}` : '/learning-progress'}>
+              <Button type="button" variant="outline" size="sm" className="gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-teal-600" />
+                Track Progress &amp; Analytics
+              </Button>
+            </Link>
+            <Link to={roadmap?.id ? `/learning-assistant?roadmapId=${roadmap.id}` : '/learning-assistant'}>
+              <Button type="button" variant="outline" size="sm" className="gap-1.5">
+                <BookOpen className="h-3.5 w-3.5 text-teal-600" />
+                Ask AI Tutor
+              </Button>
+            </Link>
+          </div>
         }
       />
 

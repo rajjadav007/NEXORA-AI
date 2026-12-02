@@ -7,6 +7,7 @@ import {
   Compass,
   Award,
   Sparkles,
+  Bot,
   ArrowRight,
   Clock,
   PlusCircle,
@@ -24,6 +25,7 @@ export function DashboardPage() {
     { label: 'Skill Gap Analysis', path: '/skill-gap', icon: TrendingUp },
     { label: 'Career Roadmap', path: '/career', icon: Compass },
     { label: 'Learning Analytics', path: '/learning-progress', icon: CheckCircle2 },
+    { label: 'AI Learning Tutor', path: '/learning-assistant', icon: Bot },
   ];
 
   const featureCards = [

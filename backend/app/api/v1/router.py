@@ -22,6 +22,7 @@ from app.api.v1.endpoints.job_matches import router as job_matches_router
 from app.api.v1.endpoints.skill_gaps import router as skill_gaps_router
 from app.api.v1.endpoints.roadmaps import router as roadmaps_router
 from app.api.v1.endpoints.learning_progress import router as learning_progress_router
+from app.api.v1.endpoints.learning_assistant import router as learning_assistant_router
 
 api_router = APIRouter()
 api_router.include_router(health_router)
@@ -49,3 +50,4 @@ api_router.include_router(job_matches_router, prefix="/job-matches", tags=["Job 
 api_router.include_router(skill_gaps_router, prefix="/skill-gaps", tags=["Skill Gap Analysis"])
 api_router.include_router(roadmaps_router, prefix="/roadmaps", tags=["Personalized Roadmaps"])
 api_router.include_router(learning_progress_router, prefix="/learning-progress", tags=["Learning Progress & Analytics"])
+api_router.include_router(learning_assistant_router, prefix="/learning-assistant", tags=["AI Learning Assistant"])

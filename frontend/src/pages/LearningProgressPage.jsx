@@ -450,6 +450,12 @@ export function LearningProgressPage() {
                 Career Roadmap
               </Button>
             </Link>
+            <Link to={selectedRoadmapId ? `/learning-assistant?roadmapId=${selectedRoadmapId}` : '/learning-assistant'}>
+              <Button type="button" variant="outline" size="sm" className="gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-teal-600" />
+                Ask AI Tutor
+              </Button>
+            </Link>
           </div>
         }
       />

@@ -34,6 +34,10 @@ from app.models.learning_progress import (
     LearningStudyLog,
     LearningTaskProgress,
 )
+from app.models.learning_assistant import (
+    LearningConversation,
+    LearningMessage,
+)
 
 __all__ = [
     "Base",
@@ -74,4 +78,6 @@ __all__ = [
     "LearningTaskProgress",
     "LearningStudyLog",
     "LearningGoal",
+    "LearningConversation",
+    "LearningMessage",
 ]
