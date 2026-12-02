@@ -46,6 +46,12 @@ from app.models.mock_interview import (
     InterviewSession,
     InterviewTurn,
 )
+from app.models.job_application import (
+    ApplicationInterview,
+    ApplicationReminder,
+    ApplicationStatusHistory,
+    JobApplication,
+)
 
 __all__ = [
     "Base",
@@ -92,4 +98,8 @@ __all__ = [
     "SkillAssessmentAttempt",
     "InterviewSession",
     "InterviewTurn",
+    "JobApplication",
+    "ApplicationStatusHistory",
+    "ApplicationInterview",
+    "ApplicationReminder",
 ]
